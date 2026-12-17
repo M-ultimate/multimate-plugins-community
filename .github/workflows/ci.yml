@@ -1,0 +1,24 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  plugins:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: multimate-plugins-community }
+      - uses: actions/checkout@v4
+        with: { repository: M-ultimate/multimate-contracts, path: multimate-contracts }
+      - uses: actions/checkout@v4
+        with: { repository: M-ultimate/multimate-plugin-sdk, path: multimate-plugin-sdk }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e multimate-plugin-sdk/python
+      - name: every manifest is valid
+        working-directory: multimate-plugins-community
+        run: for m in $(find . -name manifest.json); do multimate-plugin validate "$(dirname "$m")"; done
+      - name: C examples
+        working-directory: multimate-plugins-community
+        run: make -C examples/hello-native test

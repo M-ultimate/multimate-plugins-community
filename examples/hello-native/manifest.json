@@ -1,0 +1,16 @@
+{
+  "manifestVersion": "1",
+  "pluginId": "examples.hello-native",
+  "name": "Hello native (C ABI example)",
+  "version": "0.1.0",
+  "pluginType": "intelligence",
+  "publisher": { "name": "M-Ultimate Community", "id": "multimate-community" },
+  "runtime": { "type": "native", "apiVersion": "multimate.plugin/v1" },
+  "compatibility": { "core": ">=0.1.0 <0.2.0", "platforms": ["linux"] },
+  "capabilities": ["asset.read"],
+  "permissions": ["asset.read"],
+  "entrypoint": "libhello.so",
+  "license": "Apache-2.0",
+  "riskLevel": 5,
+  "rollback": { "supported": true }
+}

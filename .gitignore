@@ -1,0 +1,2 @@
+*.so
+examples/hello-native/host_test
